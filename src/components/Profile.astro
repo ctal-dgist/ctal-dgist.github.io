@@ -5,9 +5,12 @@ import type { Member } from '../lib/catalog';
 
 interface Props { person: Member }
 const { person } = Astro.props;
-const { name, nameKo, photo, bio, interests, role, status, links } = person.data;
+const { name, nameKo, photo, position, affiliation, bio, interests, role, status, links } = person.data;
 const initials = name.split(/\s+/).map(part => part[0]).join('').slice(0, 2);
-const labels = { homepage: 'Homepage', scholar: 'Scholar', github: 'GitHub', blog: 'Blog', email: 'Email' };
+const labels = {
+  homepage: 'Homepage', email: 'Email', scholar: 'Google Scholar', dgistScholar: 'DGIST Scholar',
+  github: 'GitHub', blog: 'Blog',
+};
 const profiles = (Object.keys(labels) as (keyof typeof labels)[]).flatMap(key => {
   const value = links?.[key];
   return value ? [{ label: labels[key], href: key === 'email' ? 'mailto:' + value : value }] : [];
@@ -20,8 +23,12 @@ const profiles = (Object.keys(labels) as (keyof typeof labels)[]).flatMap(key =>
     <div class="portrait initials" aria-hidden="true">{initials}</div>
   )}
   <div class="about">
-    <h3>{name}</h3>
-    {nameKo && <div class="korean" lang="ko">{nameKo}</div>}
+    <div class="identity">
+      <h3>{name}</h3>
+      {nameKo && <div class="korean" lang="ko">{nameKo}</div>}
+      {position && <p class="position">{position}</p>}
+      {affiliation && <p class="affiliation">{affiliation}</p>}
+    </div>
     {profiles.length > 0 && (
       <div class="links">
         {profiles.map(({ label, href }) => <a class="link" href={href}>{label}<Icon name="external" size={12} /></a>)}
@@ -51,7 +58,11 @@ const profiles = (Object.keys(labels) as (keyof typeof labels)[]).flatMap(key =>
     text-align: left;
   }
   .about { min-width: 0; width: 100%; }
-  .professor .about { grid-column: 2 / -1; }
+  .professor .about { grid-column: 2 / -1; display: flex; flex-direction: column; }
+  .professor .identity { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 9px; }
+  .position, .affiliation { flex-basis: 100%; font-size: 13px; line-height: 1.5; }
+  .position { margin-top: 5px; font-weight: 530; color: var(--ink); }
+  .affiliation { color: var(--muted); text-wrap: pretty; }
   .portrait {
     display: block;
     width: min(100%, 156px);
@@ -76,7 +87,8 @@ const profiles = (Object.keys(labels) as (keyof typeof labels)[]).flatMap(key =>
   .korean { font-size: 13px; color: var(--muted); margin-top: 2px; }
   .prose { margin-top: 10px; font-size: 14px; }
   .interests, .links { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
-  .professor :is(.interests, .links) { justify-content: flex-start; }
+  .professor :is(.interests, .links) { justify-content: flex-start; margin-top: 14px; }
+  .professor .links { order: 1; color: var(--accent); gap: 8px 16px; }
   .interests { gap: 5px; }
   .interests li { background: var(--wash); border: 1px solid var(--line); padding: 2px 7px; border-radius: 4px; font-size: 12px; line-height: 1.55; max-width: 100%; }
   .links { gap: 7px 13px; font-size: 12.5px; }
@@ -85,6 +97,13 @@ const profiles = (Object.keys(labels) as (keyof typeof labels)[]).flatMap(key =>
   @media (max-width: 680px) {
     .person { row-gap: 11px; }
     .portrait { width: min(100%, 136px); }
+    .professor {
+      grid-template-columns: clamp(84px, 27%, 136px) minmax(0, 1fr);
+      gap: 14px 18px;
+      justify-items: start;
+    }
+    .professor .about { display: contents; }
+    .professor .about > :not(.identity) { grid-column: 1 / -1; margin-top: 0; }
     .professor h3 { font-size: 17px; }
     h3 { font-size: 15px; }
   }

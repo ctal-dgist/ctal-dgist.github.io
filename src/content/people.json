@@ -7,8 +7,16 @@
         "status": "active",
         "order": 10,
         "photo": "./people/photos/Donghoon_Shin.jpg",
-        "interests": [],
-        "research": []
+        "position": "Associate Professor",
+        "affiliation": "Department of Electrical Engineering and Computer Science, DGIST",
+        "bio": "Prof. Shin earned his Ph.D. in Computer Science from KAIST in 2016. Before joining DGIST, he worked as a senior researcher at the National Security Research Institute (NSRI). His research spans computational geometry, algorithm design, and cybersecurity for industrial control systems.",
+        "interests": ["Computational Geometry", "Algorithms", "ICS Security", "Information Hiding"],
+        "research": ["computation", "wireless", "ics-security", "critical-infrastructure"],
+        "links": {
+            "email": "dshin@dgist.ac.kr",
+            "scholar": "https://scholar.google.com/scholar?hl=en&q=author%3A%22Donghoon+Shin%22+DGIST",
+            "dgistScholar": "https://scholar.dgist.ac.kr/researcher/dc2e7157-fee5-4518-9a81-eaa750c1a014"
+        }
     },
     {
         "id": "yooshin-kim",
@@ -57,7 +65,7 @@
         "role": "phd",
         "status": "active",
         "order": 40,
-        "interests": [],
+        "interests": ["Zero Trust Architecture", "Aerospace Security"],
         "research": []
     },
     {
@@ -67,7 +75,7 @@
         "role": "integrated",
         "status": "active",
         "order": 10,
-        "interests": [],
+        "interests": ["ICS Security", "PLC Security"],
         "research": []
     },
     {
@@ -102,7 +110,7 @@
     },
     {
         "id": "shinwook-kim",
-        "name": "Shinwook Kim",
+        "name": "Sinuk Kim",
         "nameKo": "김신욱",
         "role": "ms",
         "status": "active",
@@ -142,7 +150,8 @@
         "nameKo": "서민훈",
         "role": "ms",
         "status": "alumni",
-        "order": 10
+        "order": 10,
+        "graduated": 2024
     },
     {
         "id": "dahoon-jeong",
@@ -151,6 +160,7 @@
         "role": "ms",
         "status": "alumni",
         "order": 20,
+        "graduated": 2024,
         "current": "Samsung"
     },
     {
@@ -215,7 +225,8 @@
         "nameKo": "박신욱",
         "role": "intern",
         "status": "alumni",
-        "order": 100
+        "order": 100,
+        "current": "Samsung"
     },
     {
         "id": "donghan-lee",
@@ -224,5 +235,21 @@
         "role": "intern",
         "status": "alumni",
         "order": 110
+    },
+    {
+        "id": "kunwoo-kim",
+        "name": "Kunwoo Kim",
+        "nameKo": "김건우",
+        "role": "intern",
+        "status": "alumni",
+        "order": 120
+    },
+    {
+        "id": "minkyung-choi",
+        "name": "Minkyung Choi",
+        "nameKo": "최민경",
+        "role": "intern",
+        "status": "alumni",
+        "order": 130
     }
 ]

@@ -31,7 +31,8 @@
 - `role`은 `professor`, `phd`, `integrated`, `ms`, `intern` 중 하나입니다. 각 그룹에서 `order`가 낮은 순으로 정렬합니다.
 - `name`은 영문명이고 `nameKo`는 선택 사항입니다. 현역 구성원은 `photo`를 생략하면 사진 칸에 영문 이니셜이 표시됩니다. 사진을 추가하려면 [사진 폴더](src/content/people/photos/)에 올리고 `"photo": "./people/photos/given-family.jpg"`로 연결합니다.
 - 현역 구성원의 `interests`에는 개인별 키워드를 2~4개 권장합니다. 빈 배열은 생략됩니다. `research`는 별도의 연구 주제 ID 목록입니다. `bio`에는 짧은 영문 소개를 적습니다.
-- `links`에는 `homepage`, `scholar`, `github`, `blog`, `email`을 선택적으로 넣습니다.
+- 직함은 `position`, 소속은 `affiliation`에 입력합니다. 교수 프로필에서는 이름 아래에 두 항목을 표시합니다.
+- `links`에는 `homepage`, `email`, `scholar`(Google Scholar), `dgistScholar`(DGIST Scholar), `github`, `blog`를 선택적으로 넣습니다.
 
 ```json
 {
