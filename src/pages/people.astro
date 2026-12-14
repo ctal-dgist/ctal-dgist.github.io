@@ -26,11 +26,11 @@ const previousRole = {
   {alumni.length > 0 && (
     <section aria-labelledby="alumni">
       <h2 class="section-heading" id="alumni">Alumni</h2>
-      <ul>
+      <ul class="alumni-list">
         {alumni.map(({ id, data }) => (
           <li id={id}>
             <div class="name">{data.name} {data.nameKo && <span lang="ko">{data.nameKo}</span>}</div>
-            <div>{previousRole[data.role]}{data.graduated && ' · ' + data.graduated}</div>
+            <div class="role">{previousRole[data.role]}{data.graduated && ' · ' + data.graduated}</div>
             {data.current && <div>{data.current}</div>}
           </li>
         ))}
@@ -42,27 +42,35 @@ const previousRole = {
   section { margin-top: 52px; }
   section:first-of-type { margin-top: 40px; }
   h2 { margin-bottom: 24px; }
-  .profiles, #alumni li {
+  .profiles {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 24px;
+    gap: 36px 24px;
   }
-  .profiles { row-gap: 36px; }
-  #alumni h2 { margin-bottom: 0; }
-  #alumni li { align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .name {
+  #alumni { margin-bottom: 0; }
+  .alumni-list > li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 26%;
-    column-gap: 8px;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    column-gap: 20px;
     align-items: baseline;
-    color: var(--ink);
-    font-weight: 510;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
   }
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    color: var(--ink);
+    font-weight: 530;
+  }
+  .role { color: var(--muted); font-variant-numeric: tabular-nums; }
   .name span { color: var(--muted); font-size: 13px; font-weight: 400; white-space: nowrap; }
   li:target .name { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 680px) {
     .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
-    #alumni li { grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 13px; }
-    .name { grid-column: 1 / -1; grid-template-columns: minmax(0, 150px) auto; font-size: 14px; }
+    .alumni-list > li { grid-template-columns: 1fr auto; gap: 3px 12px; padding: 13px 0; font-size: 13px; }
+    .name { grid-column: 1 / -1; font-size: 14px; }
   }
 </style>

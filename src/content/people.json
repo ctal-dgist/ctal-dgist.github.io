@@ -30,7 +30,8 @@
         "role": "integrated",
         "status": "active",
         "order": 20,
-        "interests": [],
+        "photo": "./people/photos/Chae_Chuck.jpg",
+        "interests": ["Steganography", "Watermarking", "Computational Geometry"],
         "research": [],
         "links": {
             "homepage": "https://chuck-chae.github.io/"
@@ -43,10 +44,10 @@
         "role": "integrated",
         "status": "active",
         "order": 30,
-        "interests": [],
+        "interests": ["Computational Complexity"],
         "research": [],
         "links": {
-            "homepage": "https://ekwoo.kr/"
+            "homepage": "https://www.ekwoo.kr/"
         }
     },
     {
@@ -76,7 +77,7 @@
         "role": "integrated",
         "status": "active",
         "order": 10,
-        "interests": [],
+        "interests": ["Audio Codecs", "Neural Codecs"],
         "research": []
     },
     {
@@ -86,8 +87,8 @@
         "role": "ms",
         "status": "active",
         "order": 20,
-        "interests": [],
-        "research": []
+        "interests": ["Computational Origami"],
+        "research": ["computation"]
     },
     {
         "id": "minseung-seong",
@@ -106,6 +107,16 @@
         "role": "ms",
         "status": "active",
         "order": 40,
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "taeyoon-rho",
+        "name": "Taeyoon Rho",
+        "nameKo": "노태윤",
+        "role": "ms",
+        "status": "active",
+        "order": 50,
         "interests": [],
         "research": []
     },

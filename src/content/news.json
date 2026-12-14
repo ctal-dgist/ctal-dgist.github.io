@@ -16,6 +16,14 @@
         "link": "https://www.fsdmconf.org/file/FSDM2026-Conference%20Program%20V12_e.pdf#page=16"
     },
     {
+        "id": "2026-11-icsdiag",
+        "title": "Our paper on ICSDiag for industrial IoT systems appears in IEEE Access.",
+        "date": "2026-11",
+        "category": "publication",
+        "content": "Eungyu Woo, Yooshin Kim, Wonje Heo, and Prof. Donghoon Shin introduce ICSDiag, a framework that detects anomalies in sensor and actuator data, identifies affected equipment, and checks each diagnosis before reporting it.",
+        "link": "https://doi.org/10.1109/ACCESS.2026.3749018"
+    },
+    {
         "id": "2026-dgist-research-award",
         "title": "Yooshin Kim receives DGIST’s Kyu-Young Whang Outstanding Research Award.",
         "date": "2026-11",
