@@ -1,0 +1,85 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/base.css';
+import { pages, lab } from '../config';
+import Icon from '../components/Icon.astro';
+
+interface Props { page: keyof typeof pages; description?: string }
+const { page, description = lab.description } = Astro.props;
+const title = page === 'Home' ? 'CTAL · ' + lab.name + ' | DGIST' : page + ' · CTAL | DGIST';
+const canonical = new URL(pages[page], Astro.site);
+---
+<!DOCTYPE html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CTAL · DGIST" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script is:inline>
+      const root = document.documentElement;
+      root.classList.add('js');
+      try {
+        const choice = localStorage.getItem('ctal-theme');
+        if (choice === 'light' || choice === 'dark') root.dataset.theme = choice;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" aria-label="CTAL home" href="/" aria-current={page === 'Home' ? 'page' : undefined}>
+        <img aria-hidden="true" src="/favicon.svg" width="25" height="25" alt="" />
+        CTAL
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <Icon name="menu" size={22} /><Icon name="close" size={21} />
+      </button>
+      <nav aria-label="Main" id="nav">
+        {Object.entries(pages).filter(([name]) => name !== 'Home').map(([name, url]) => (
+          <a href={url} aria-current={name === page ? 'page' : undefined}>{name}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="content" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} CTAL, DGIST</span>
+      <div>
+        <button id="theme-toggle" type="button" hidden>
+          <span class="to-dark"><Icon name="moon" size={15} />Dark mode</span>
+          <span class="to-light"><Icon name="sun" size={16} />Light mode</span>
+        </button>
+        <a class="back-top" href="#top" aria-label="Back to top" title="Back to top"><Icon name="up" /></a>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      const open = () => menu.getAttribute('aria-expanded') === 'true';
+      menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(!open())));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && open()) {
+          menu.setAttribute('aria-expanded', 'false');
+          menu.focus();
+        }
+      });
+
+      const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+      const root = document.documentElement;
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        const theme = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        try { localStorage.setItem('ctal-theme', theme); } catch {}
+      });
+    </script>
+  </body>
+</html>

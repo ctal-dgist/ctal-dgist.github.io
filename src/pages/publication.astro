@@ -1,0 +1,111 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import PaperEntry from '../components/PaperEntry.astro';
+import { paperTypes } from '../config';
+import { catalog } from '../lib/catalog';
+
+const { papers, members, research, people } = await catalog();
+const years = [...new Set(papers.map(paper => paper.data.year))];
+const authors = new Set(papers.flatMap(paper => paper.data.authors.map(a => a.member)));
+const categories = [...new Set(Object.values(paperTypes))].map(title => {
+  const entries = papers.filter(paper => paperTypes[paper.data.type] === title);
+  const byYear = years.map(year => ({
+    year, items: entries.filter(paper => paper.data.year === year),
+  })).filter(group => group.items.length);
+  return { title, id: title.toLowerCase().replaceAll(' ', '-'), total: entries.length, byYear };
+});
+---
+<Site page="Publications" description="Browse and search CTAL publications by year, author, venue, and research area. Read papers and copy BibTeX citations.">
+  <h1>Publications <span class="count" role="status" aria-live="polite">{papers.length} papers</span></h1>
+  <form id="filters" role="search" hidden>
+    <div class="searchbar">
+      <Icon name="search" size={19} />
+      <input name="q" type="search" aria-label="Search publications" placeholder="Title, author, or venue" autocomplete="off" />
+      <button class="reset" type="reset" hidden>Clear</button>
+      <button type="button" id="show-filters" aria-controls="advanced" aria-expanded="false">
+        <Icon name="filter" size={15} />Filters<span class="filter-count"></span>
+      </button>
+    </div>
+    <div class="advanced" id="advanced" hidden>
+      <label>Category
+        <select name="scope">
+          <option value="">All categories</option>
+          {categories.map(({ id, title }) => <option value={id}>{title}</option>)}
+        </select>
+      </label>
+      <label>Year
+        <select name="year">
+          <option value="">All years</option>
+          {years.map(year => <option value={year}>{year}</option>)}
+        </select>
+      </label>
+      <label>Research area
+        <select name="topic">
+          <option value="">All research areas</option>
+          {research.map(topic => <option value={topic.id}>{topic.data.title}</option>)}
+        </select>
+      </label>
+      <label>Author
+        <select name="member">
+          <option value="">All lab authors</option>
+          {people.filter(person => authors.has(person.id)).map(person => <option value={person.id}>{person.data.name}</option>)}
+        </select>
+      </label>
+    </div>
+  </form>
+  <div id="results">
+    {categories.map(({ title, id, total, byYear }) => (
+      <section class="category" id={id} aria-labelledby={id + '-title'}>
+        <h2 class="section-heading" id={id + '-title'}>
+          {title}<span class="count">{total} {total === 1 ? 'paper' : 'papers'}</span>
+        </h2>
+        {byYear.map(({ year, items }) => (
+          <div class="year">
+            <span class="year-label">{year}</span>
+            <ol aria-label={String(year)}>{items.map(paper => <PaperEntry paper={paper} members={members} />)}</ol>
+          </div>
+        ))}
+      </section>
+    ))}
+    <p class="empty" hidden>No matching publications. <button class="link" form="filters" type="reset">Clear filters</button></p>
+  </div>
+</Site>
+<script>
+  import '../scripts/publications';
+</script>
+<style>
+  #filters { margin: 32px 0 0; }
+  .searchbar, #show-filters { display: flex; align-items: center; }
+  .searchbar { gap: 12px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+  .searchbar:focus-within { border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+  input[type=search] { flex: 1; min-width: 0; background: transparent; font-size: 14px; padding: 12px 0; border: 0; color: var(--ink); outline: none; }
+  input::placeholder { color: var(--muted); }
+  .reset, .empty button { font-size: 13px; color: var(--accent); }
+  #show-filters[aria-expanded=true] { color: var(--accent); }
+  #show-filters { font-size: 13px; gap: 5px; min-height: 36px; flex-shrink: 0; }
+  .filter-count:empty { display: none; }
+  .advanced { display: grid; grid-template-columns: 1.9fr 1fr 2fr 1.4fr; gap: 14px; margin-top: 18px; }
+  .advanced label { color: var(--muted); font-size: 12px; min-width: 0; }
+  select { display: block; padding: 8px; color: var(--body); background: var(--paper); border: 1px solid var(--rule); margin-top: 6px; font-size: 13px; width: 100%; border-radius: 4px; }
+  #results { margin-top: 40px; }
+  .category + .category { margin-top: 36px; }
+  h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .count { white-space: nowrap; }
+  .year { display: grid; grid-template-columns: 88px minmax(0,1fr); align-items: baseline; }
+  .year:not([hidden]) ~ .year { border-top: 1px solid var(--line); }
+  .year-label { font-weight: 500; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .empty { padding: 40px 0; font-size: 14px; }
+  @media (max-width: 680px) {
+    .year { grid-template-columns: 1fr; }
+    h2 { font-size: 16px; }
+    .year-label { padding-top: 20px; color: var(--accent); }
+    .advanced { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .searchbar { gap: 8px; }
+    input[type=search] { font-size: 16px; }
+    input::placeholder { font-size: 13px; }
+  }
+  @media (max-width: 380px) {
+    #show-filters :global(svg) { display: none; }
+  }
+</style>

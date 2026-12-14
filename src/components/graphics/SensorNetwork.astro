@@ -1,0 +1,15 @@
+---
+const sensors = [[43,89], [91,44], [100,125], [162,57], [171,132], [221,85]];
+---
+<svg viewBox="0 0 260 180" role="img" aria-label="Overlapping circular footprints show sensor coverage. The middle relay links the two sides of a wireless network.">
+  <g fill="var(--blue)" fill-opacity=".06" stroke="var(--blue)" stroke-opacity=".47" stroke-dasharray="3 3">
+    {sensors.map(([x,y]) => <circle cx={x} cy={y} r="39"/>)}
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 89 100 125 171 132 221 85M91 44 162 57 171 132M91 44 100 125" stroke="var(--mesh)" stroke-width="1.3"/>
+    <path d="M43 89 91 44 132 90 162 57 221 85M100 125 132 90 171 132" stroke="var(--blue)" stroke-width="1.85" />
+  </g>
+  {sensors.map(([x,y]) => <circle cx={x} cy={y} r="4.5" fill="var(--paper)" stroke="var(--blue)" stroke-width="2" />)}
+  <circle cx="132" cy="90" r="12" fill="var(--tint)" stroke="var(--blue)" />
+  <circle cx="132" cy="90" r="5.25" fill="var(--blue)" />
+</svg>

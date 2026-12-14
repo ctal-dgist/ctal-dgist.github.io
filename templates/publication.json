@@ -1,0 +1,13 @@
+{
+  "id": "2026-paper-key",
+  "title": "Paper title",
+  "authors": [
+    { "name": "Shin, D.", "member": "donghoon-shin" },
+    "Last, A."
+  ],
+  "year": 2026,
+  "type": "international-journal",
+  "venue": "Journal name",
+  "research": [],
+  "featured": false
+}

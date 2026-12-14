@@ -1,0 +1,53 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import CopyButton from '../components/CopyButton.astro';
+import { lab, pages } from '../config';
+---
+<Site page="Contact" description="Contact CTAL at DGIST about graduate study, research internships, or research collaborations.">
+  <h1>Contact</h1>
+  <section>
+    <h2>Join our lab</h2>
+    <p>{lab.inquiries}</p>
+    <ul>
+      {lab.materials.map(item => <li>{item}</li>)}
+    </ul>
+    <a class="link research-link" href={pages.Research}>Explore our research <Icon name="arrow" size={14} /></a>
+  </section>
+  <dl>
+    <div>
+      <dt>Email</dt>
+      <dd>
+        <a id="contact-email" class="link" href={'mailto:' + lab.email}>{lab.email}</a>
+        <CopyButton target="contact-email" label="Copy email address" />
+      </dd>
+    </div>
+    <div>
+      <dt>Location</dt>
+      <dd>
+        <address>
+          <span>{lab.institution} (DGIST)</span>
+          {lab.address}
+        </address>
+        <a class="link map" href={lab.map}>Map <Icon name="external" size={14} /></a>
+      </dd>
+    </div>
+  </dl>
+</Site>
+<style>
+  section { margin: 44px 0 54px; max-width: 64ch; }
+  h2 { margin-bottom: 14px; }
+  ul { margin: 20px 0; list-style: disc; padding-left: 20px; }
+  li { padding-left: 4px; margin-bottom: 6px; }
+  li::marker { color: var(--label); font-size: .8em; }
+  .research-link, .map { color: var(--accent); font-size: 13.5px; }
+  dl > div { display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid var(--line); padding: 22px 0; }
+  dt { font-size: 13px; color: var(--muted); padding-top: 3px; }
+  dd { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; }
+  address { font-style: normal; line-height: 1.75; font-size: 14px; }
+  address span { display: block; color: var(--ink); font-weight: 500; }
+  @media (max-width: 680px) {
+    dl > div { grid-template-columns: 1fr; gap: 8px; }
+    section { margin: 34px 0 42px; }
+  }
+</style>

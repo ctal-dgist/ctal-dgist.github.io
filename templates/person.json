@@ -1,0 +1,11 @@
+{
+  "id": "given-family",
+  "name": "Given Family",
+  "nameKo": "한글 이름",
+  "role": "phd",
+  "status": "active",
+  "order": 100,
+  "interests": [],
+  "research": [],
+  "links": {}
+}

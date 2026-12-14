@@ -1,0 +1,17 @@
+---
+const terminals = [[41.95,44.79], [50.51,165.88], [197.62,24.27], [218.5,147.37]];
+const steiner = [[80.36,95.99], [171.7,84.97]];
+---
+<svg viewBox="0 0 260 180" role="img" aria-label="Two Steiner points connect four terminals. Dashed lines separate the terminals’ Voronoi regions.">
+  <path d="M14 107.61 128.22 99.54 136.09 171H14ZM128.33 99.35 116.42 9H246V79.38Z" fill="var(--tint)" opacity=".5" />
+  <g fill="none" stroke="var(--mesh)" stroke-width="1.2">
+    <path d="M14 107.61 128.22 99.54 128.33 99.35 246 79.38M116.42 9 128.33 99.35M128.22 99.54 136.09 171" stroke-dasharray="4 4" />
+    <path d="M41.95 44.79 197.62 24.27 218.5 147.37 50.51 165.88Z" />
+    <path d="M41.95 44.79 80.36 95.99 50.51 165.88M80.36 95.99 171.7 84.97 197.62 24.27M171.7 84.97 218.5 147.37" stroke="var(--blue)" stroke-width="2" />
+  </g>
+  {terminals.map(([x,y]) => <circle cx={x} cy={y} r="4.6" stroke="var(--blue)" stroke-width="2" fill="var(--paper)" />)}
+  {steiner.map(([x,y]) => <g><circle cx={x} cy={y} r="14" fill="var(--blue)" opacity=".1"/><circle cx={x} cy={y} r="5" fill="var(--blue)"/></g>)}
+  <g font-family="Georgia, serif" font-style="italic" font-size="14" fill="var(--accent)">
+    <text x="86" y="84">s₁</text><text x="155" y="105">s₂</text>
+  </g>
+</svg>

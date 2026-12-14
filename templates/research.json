@@ -1,0 +1,8 @@
+{
+  "id": "new-topic",
+  "title": "Research topic",
+  "order": 5,
+  "diagram": "geometry",
+  "description": "Summarize the research question and approach in two or three sentences.",
+  "keywords": ["Keyword", "Another keyword"]
+}

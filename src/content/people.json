@@ -1,0 +1,195 @@
+[
+    {
+        "id": "donghoon-shin",
+        "name": "Donghoon Shin",
+        "nameKo": "신동훈",
+        "role": "professor",
+        "status": "active",
+        "order": 10,
+        "photo": "./people/photos/Donghoon_Shin.jpg",
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "yooshin-kim",
+        "name": "Yooshin Kim",
+        "nameKo": "김유신",
+        "role": "integrated",
+        "status": "active",
+        "order": 10,
+        "interests": ["Time Series", "Anomaly Detection"],
+        "research": [],
+        "links": {
+            "homepage": "https://ushin20.github.io/"
+        }
+    },
+    {
+        "id": "chuck-chae",
+        "name": "Chuck Chae",
+        "nameKo": "채척",
+        "role": "integrated",
+        "status": "active",
+        "order": 20,
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "eungyu-woo",
+        "name": "Eungyu Woo",
+        "nameKo": "우은규",
+        "role": "integrated",
+        "status": "active",
+        "order": 30,
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "youngjun-cho",
+        "name": "Youngjun Cho",
+        "nameKo": "조영준",
+        "role": "phd",
+        "status": "active",
+        "order": 40,
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "taesan-baek",
+        "name": "Taesan Baek",
+        "nameKo": "백태산",
+        "role": "integrated",
+        "status": "active",
+        "order": 10,
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "shinee-youn",
+        "name": "Shinee Youn",
+        "nameKo": "윤신이",
+        "role": "integrated",
+        "status": "active",
+        "order": 10,
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "hanseul-choi",
+        "name": "Hanseul Choi",
+        "nameKo": "최한슬",
+        "role": "ms",
+        "status": "active",
+        "order": 20,
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "minseung-seong",
+        "name": "Minseung Seong",
+        "nameKo": "성민승",
+        "role": "ms",
+        "status": "active",
+        "order": 30,
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "shinwook-kim",
+        "name": "Shinwook Kim",
+        "nameKo": "김신욱",
+        "role": "ms",
+        "status": "active",
+        "order": 40,
+        "interests": [],
+        "research": []
+    },
+    {
+        "id": "wonje-heo",
+        "name": "Wonje Heo",
+        "nameKo": "허원제",
+        "role": "ms",
+        "status": "alumni",
+        "order": 5,
+        "graduated": 2026,
+        "current": "Hyundai AutoEver",
+        "interests": [],
+        "research": [],
+        "links": {
+            "homepage": "https://wonjeheo.github.io/",
+            "blog": "https://blog.naver.com/man_in_the_box"
+        }
+    },
+    {
+        "id": "minhoon-seo",
+        "name": "Minhoon Seo",
+        "nameKo": "서민훈",
+        "role": "ms",
+        "status": "alumni",
+        "order": 10
+    },
+    {
+        "id": "dahoon-jeong",
+        "name": "Dahoon Jeong",
+        "nameKo": "정다훈",
+        "role": "ms",
+        "status": "alumni",
+        "order": 20,
+        "current": "Samsung"
+    },
+    {
+        "id": "jaehyeong-bae",
+        "name": "Jaehyeong Bae",
+        "nameKo": "배재형",
+        "role": "intern",
+        "status": "alumni",
+        "order": 30
+    },
+    {
+        "id": "namhyuk-kwon",
+        "name": "Namhyuk Kwon",
+        "nameKo": "권남혁",
+        "role": "intern",
+        "status": "alumni",
+        "order": 40
+    },
+    {
+        "id": "minjun-kwak",
+        "name": "Minjun Kwak",
+        "nameKo": "곽민준",
+        "role": "intern",
+        "status": "alumni",
+        "order": 50
+    },
+    {
+        "id": "nahyeon-kim",
+        "name": "Nahyeon Kim",
+        "nameKo": "김나현",
+        "role": "intern",
+        "status": "alumni",
+        "order": 60
+    },
+    {
+        "id": "seungsu-kang",
+        "name": "Seungsu Kang",
+        "nameKo": "강승수",
+        "role": "intern",
+        "status": "alumni",
+        "order": 70
+    },
+    {
+        "id": "junseok-son",
+        "name": "Junseok Son",
+        "nameKo": "손준석",
+        "role": "intern",
+        "status": "alumni",
+        "order": 80
+    },
+    {
+        "id": "dohoon-kim",
+        "name": "Dohoon Kim",
+        "nameKo": "김도훈",
+        "role": "intern",
+        "status": "alumni",
+        "order": 90
+    }
+]

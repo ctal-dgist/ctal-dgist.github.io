@@ -1,0 +1,55 @@
+---
+// Fixed Delaunay edges, split into the Euclidean MST in Prim order and the remaining edges.
+const points = [[13,126], [42,61], [70,112], [70,177], [111,28], [126,81], [127,148], [146,215], [178,61], [183,120], [198,174], [221,16], [229,92], [261,146], [271,194], [298,99], [280,46]];
+const mesh = [[8,12], [2,3], [11,16], [5,6], [2,6], [12,16], [10,13], [5,9], [12,15], [6,7], [0,1], [4,8], [6,10], [10,14], [11,12], [0,3], [1,4], [9,13], [3,7], [1,5], [14,15], [4,11], [7,14]];
+const tree = [[0,2], [2,1], [2,5], [5,4], [5,8], [8,9], [9,12], [9,10], [8,11], [9,6], [12,13], [13,14], [13,15], [15,16], [6,3], [10,7]];
+const facets = [[1, 2, 5], [5, 6, 9], [9, 10, 13], [8, 11, 12], [12, 15, 16], [3, 6, 7]];
+const at = (index: number) => points[index].join(',');
+---
+<svg id="lab-graph" role="img" aria-labelledby="graph-title" viewBox="-4 -2 320 236" width="320" height="236">
+  <title id="graph-title">A minimum spanning tree in blue connects 17 points in a Delaunay triangulation.</title>
+  <g class="net">
+    {facets.map((face, i) => <polygon points={face.map(at).join(' ')} fill="var(--tint)" opacity={i % 2 ? .44 : .7} />)}
+    <g fill="none" stroke="var(--mesh)" stroke-width="1.15">
+      {mesh.map(([a, b]) => <path d={'M' + at(a) + 'L' + at(b)} data-ends={a + ' ' + b} />)}
+    </g>
+    {[2, 9, 13].map(i => (
+      <circle cx={points[i][0]} cy={points[i][1]} r={i === 9 ? 29 : 18} stroke="var(--blue)" stroke-opacity=".38" stroke-dasharray="2.5 4" fill="none" />
+    ))}
+  </g>
+  <g fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round">
+    {tree.map(([a, b], i) => (
+      <path class="branch" d={'M' + at(a) + 'L' + at(b)} data-ends={a + ' ' + b} pathLength="1" style={'--delay:' + (420 + 83 * i) + 'ms'} />
+    ))}
+  </g>
+  {points.map(([x, y], i) => (
+    <g class="node" data-point={i} style={'--delay:' + i * 17 + 'ms'}>
+      <circle class="target" cx={x} cy={y} r="14" fill="transparent" />
+      <circle class="dot" cx={x} cy={y} r={i === 9 ? 6 : 4.1} stroke="var(--blue)" stroke-width="1.8"
+        fill={[2, 5, 8, 9, 13].includes(i) ? 'var(--blue)' : 'var(--paper)'} />
+    </g>
+  ))}
+</svg>
+<script>
+  const graph = document.getElementById('lab-graph')!;
+  for (const node of graph.querySelectorAll<SVGGElement>('[data-point]')) {
+    const neighbors = graph.querySelectorAll('[data-ends~="' + node.dataset.point + '"]');
+    node.addEventListener('pointerenter', () => neighbors.forEach(edge => edge.classList.add('lit')));
+    node.addEventListener('pointerleave', () => neighbors.forEach(edge => edge.classList.remove('lit')));
+  }
+</script>
+<style>
+  #lab-graph { width: 100%; height: auto; overflow: visible; }
+  .net { animation: appear .6s ease both; }
+  .node { animation: appear .3s ease var(--delay) both; }
+  .branch {
+    stroke-dasharray: 1 1;
+    animation: connect .24s ease-out var(--delay) backwards;
+  }
+  path, .target { transition: stroke .18s, stroke-width .18s, fill .18s; }
+  .lit { stroke: var(--blue); stroke-width: 2.65; }
+  .node:hover .target { fill: var(--blue); fill-opacity: .15; }
+  .node:hover .dot { fill: var(--blue); }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes connect { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>

@@ -1,0 +1,47 @@
+---
+import Site from '../layouts/Site.astro';
+import ResearchDiagram from '../components/ResearchDiagram.astro';
+import { getResearch } from '../lib/catalog';
+
+const topics = await getResearch();
+---
+<Site page="Research" description="Explore CTAL research in computational geometry, wireless sensor networks, industrial control systems, and infrastructure protection.">
+  <h1>Research</h1>
+  {topics.map(({ id, data }, index) => (
+    <section id={id} aria-labelledby={id + '-title'}>
+      <div class="topic">
+        <h2 id={id + '-title'}><span>{String(index + 1).padStart(2, '0')}</span>{data.title}</h2>
+        <p class="prose">{data.description}</p>
+        <ul class="keywords" aria-label="Keywords">
+          {data.keywords.map(word => <li>{word}</li>)}
+        </ul>
+      </div>
+      <ResearchDiagram diagram={data.diagram} />
+    </section>
+  ))}
+</Site>
+<style>
+  h1 { margin-bottom: 12px; }
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 31%;
+    column-gap: 7%;
+    padding: 43px 0;
+    align-items: center;
+  }
+  section + section { border-top: 1px solid var(--line); }
+  section:last-child { padding-bottom: 0; }
+  section:target h2 { color: var(--accent); }
+  h2 { display: flex; gap: 14px; align-items: baseline; font-size: 20px; }
+  h2 span { color: var(--accent); font-size: 13px; font-weight: 550; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  .prose { margin: 17px 0; line-height: 1.72; }
+  .keywords { display: flex; flex-wrap: wrap; color: var(--muted); font-size: 13px; row-gap: 3px; }
+  .keywords li:not(:last-child)::after { content: '·'; margin: 0 8px; }
+  section > :global(svg) { width: 100%; height: auto; }
+  @media (max-width: 680px) {
+    h1 { margin-bottom: 0; }
+    section { grid-template-columns: 1fr; padding: 32px 0; }
+    h2 { font-size: 18px; gap: 10px; }
+    section > :global(svg) { justify-self: center; width: min(80%, 240px); margin: 22px 0 12px; }
+  }
+</style>

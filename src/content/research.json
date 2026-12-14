@@ -1,0 +1,34 @@
+[
+  {
+    "id": "computation",
+    "title": "Theory of Computation",
+    "order": 1,
+    "diagram": "geometry",
+    "keywords": ["Computational geometry", "Graph theory", "Algorithms"],
+    "description": "How can we connect a set of points when each link has a limited reach? We study how to place as few extra points as possible. We use geometry and graph theory to design algorithms with provable performance guarantees."
+  },
+  {
+    "id": "wireless",
+    "title": "Wireless Sensor Networks",
+    "order": 2,
+    "diagram": "sensors",
+    "keywords": ["Sensor deployment", "Coverage", "Connectivity", "Scheduling"],
+    "description": "A sensor can cover an area yet have no path to the rest of the network. We study how to place sensors and relays, schedule transmissions, and balance traffic while maintaining coverage and connectivity."
+  },
+  {
+    "id": "ics-security",
+    "title": "Security for ICS",
+    "order": 3,
+    "diagram": "signals",
+    "keywords": ["Industrial control systems", "Anomaly detection", "Privacy"],
+    "description": "How can a changing sensor reading be distinguished from a fault or an attack? We study the relationships between sensor signals, control actions, and network traffic to detect unusual behavior in industrial control systems."
+  },
+  {
+    "id": "critical-infrastructure",
+    "title": "Critical Infrastructure Protection",
+    "order": 4,
+    "diagram": "infrastructure",
+    "keywords": ["Infrastructure resilience", "Risk assessment", "Security policy"],
+    "description": "Power, water, and communications depend on one another. We study how disruptions can affect connected services and how operators can assess risk, protect facilities, and plan recovery throughout a system’s lifetime."
+  }
+]

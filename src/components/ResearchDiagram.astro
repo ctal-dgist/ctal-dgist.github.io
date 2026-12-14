@@ -1,0 +1,12 @@
+---
+import type { Topic } from '../lib/catalog';
+import Geometry from './graphics/ComputationalGeometry.astro';
+import Sensors from './graphics/SensorNetwork.astro';
+import Signals from './graphics/AnomalyDetection.astro';
+import Infrastructure from './graphics/Infrastructure.astro';
+
+interface Props { diagram: Topic['data']['diagram'] }
+const diagrams = { geometry: Geometry, sensors: Sensors, signals: Signals, infrastructure: Infrastructure };
+const Diagram = diagrams[Astro.props.diagram];
+---
+<Diagram />

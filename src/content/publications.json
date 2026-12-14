@@ -1,0 +1,462 @@
+[
+  {
+    "id": "2026-drama-kdd",
+    "title": "Drift-Aware Memory-Augmented Spatio-Temporal Graph Attention for Industrial Anomaly Detection",
+    "authors": [
+      { "name": "Kim, Y.", "member": "yooshin-kim" },
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2026,
+    "type": "international-conference",
+    "venue": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+    "shortVenue": "KDD",
+    "pages": "2354–2365",
+    "doi": "10.1145/3770855.3818125",
+    "code": "https://github.com/ushin20/DRAMA",
+    "research": ["ics-security"]
+  },
+  {
+    "id": "2026-legacy-codec-interspeech",
+    "title": "Tracing the Origins: Legacy Codec Identification in Neural Audio Transcoding",
+    "authors": [
+      { "name": "Heo, W.", "member": "wonje-heo" },
+      { "name": "Youn, S.", "member": "shinee-youn" },
+      { "name": "Kim, Y.", "member": "yooshin-kim" },
+      { "name": "Chae, C.", "member": "chuck-chae" },
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2026,
+    "type": "international-conference",
+    "venue": "Interspeech 2026",
+    "shortVenue": "INTERSPEECH",
+    "pages": "5558–5562",
+    "doi": "10.21437/Interspeech.2026-2354",
+    "pdf": "https://www.isca-archive.org/interspeech_2026/heo26b_interspeech.pdf",
+    "research": []
+  },
+  {
+    "id": "2026-state-aware-ips",
+    "title": "Toward Secure and Available Industrial Control Systems: A Redundant Architecture with State-Aware IPS",
+    "authors": [
+      { "name": "Baek, T.", "member": "taesan-baek" },
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2026,
+    "type": "international-journal",
+    "venue": "IEEE Embedded Systems Letters",
+    "shortVenue": "ESL",
+    "doi": "10.1109/LES.2026.3759966",
+    "research": ["ics-security"]
+  },
+  {
+    "id": "2026-icsdiag",
+    "title": "ICSDiag: Sensor–Actuator Anomaly Detection and Validator-Gated Diagnosis for Industrial IoT Systems",
+    "authors": [
+      { "name": "Woo, E.", "member": "eungyu-woo" },
+      { "name": "Kim, Y.", "member": "yooshin-kim" },
+      { "name": "Heo, W.", "member": "wonje-heo" },
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2026,
+    "type": "international-journal",
+    "venue": "IEEE Access",
+    "volume": "14",
+    "pages": "170414–170427",
+    "doi": "10.1109/ACCESS.2026.3749018",
+    "research": ["ics-security"]
+  },
+  {
+    "id": "2026-kdprint",
+    "title": "KDPrint: Passive authentication using keystroke dynamics-to-image encoding via standardization",
+    "authors": [
+      { "name": "Kim, Y.", "member": "yooshin-kim" },
+      { "name": "Kwon, N.", "member": "namhyuk-kwon" },
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2026,
+    "type": "international-journal",
+    "venue": "Computers & Security",
+    "shortVenue": "C&S",
+    "volume": "160",
+    "pages": "104725",
+    "doi": "10.1016/j.cose.2025.104725",
+    "research": []
+  },
+  {
+    "id": "2026-topology-functional-patches",
+    "title": "산업제어시스템에서의 토폴로지 기반 기능 패치 분해를 활용한 경량 이상 탐지",
+    "authors": [
+      { "name": "김유신", "member": "yooshin-kim" },
+      { "name": "허원제", "member": "wonje-heo" },
+      { "name": "채척", "member": "chuck-chae" },
+      { "name": "신동훈", "member": "donghoon-shin" }
+    ],
+    "year": 2026,
+    "type": "domestic-journal",
+    "venue": "한국정보과학회논문지",
+    "shortVenue": "JOK",
+    "volume": "53",
+    "issue": "6",
+    "pages": "455–464",
+    "doi": "10.5626/JOK.2026.53.6.455",
+    "url": "https://jok.kiise.or.kr/digital-library/107651",
+    "research": ["ics-security"]
+  },
+  {
+    "id": "2025-lcdtwin-raai",
+    "title": "LCDTwin: LLM-Driven Contextual Digital Twin for Actuator-Sensor Correlation in ICS",
+    "authors": [
+      { "name": "Kim, Y.", "member": "yooshin-kim" },
+      { "name": "Heo, W.", "member": "wonje-heo" },
+      { "name": "Woo, E.", "member": "eungyu-woo" },
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2025,
+    "type": "international-conference",
+    "venue": "2025 5th International Conference on Robotics, Automation, and Artificial Intelligence (RAAI)",
+    "shortVenue": "RAAI",
+    "pages": "583–588",
+    "doi": "10.1109/RAAI67517.2025.11423321",
+    "research": ["ics-security"]
+  },
+  {
+    "id": "2025-ics-topology",
+    "title": "Automated Identification of ICS Topology and Device Types via Protocol-Agnostic Passive Monitoring",
+    "authors": [
+      { "name": "Heo, W.", "member": "wonje-heo" },
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2025,
+    "type": "international-journal",
+    "venue": "IEEE Internet of Things Journal",
+    "shortVenue": "IoT-J",
+    "volume": "12",
+    "issue": "24",
+    "pages": "55525–55538",
+    "doi": "10.1109/JIOT.2025.3623634",
+    "research": ["ics-security"]
+  },
+  {
+    "id": "2025-qr-steganography",
+    "title": "QR: Modular Arithmetic-Enhanced Virtual Bit Plane Construction for High-Capacity Image Steganography",
+    "authors": [
+      { "name": "Chae, C.", "member": "chuck-chae" },
+      { "name": "Heo, W.", "member": "wonje-heo" },
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2025,
+    "type": "international-journal",
+    "venue": "IEEE Internet of Things Journal",
+    "shortVenue": "IoT-J",
+    "volume": "12",
+    "issue": "23",
+    "pages": "51483–51496",
+    "doi": "10.1109/JIOT.2025.3615138",
+    "research": []
+  },
+  {
+    "id": "2025-privacy-preserving-anomaly-detection",
+    "title": "Privacy-Preserving Anomaly Detection With Homomorphic Encryption for Industrial Control Systems in Critical Infrastructure",
+    "authors": [
+      { "name": "Jeong, D.", "member": "dahoon-jeong" },
+      { "name": "Kim, Y.", "member": "yooshin-kim" },
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2025,
+    "type": "international-journal",
+    "venue": "IEEE Embedded Systems Letters",
+    "shortVenue": "ESL",
+    "volume": "17",
+    "issue": "4",
+    "pages": "276–279",
+    "doi": "10.1109/LES.2025.3538013",
+    "research": ["ics-security", "critical-infrastructure"]
+  },
+  {
+    "id": "2025-functional-patches-kcc",
+    "title": "산업제어시스템에서의 기능 패치 기반 경량 이상 탐지",
+    "authors": [
+      { "name": "김유신", "member": "yooshin-kim" },
+      { "name": "허원제", "member": "wonje-heo" },
+      { "name": "채척", "member": "chuck-chae" },
+      { "name": "신동훈", "member": "donghoon-shin" }
+    ],
+    "year": 2025,
+    "type": "domestic-conference",
+    "venue": "2025 한국컴퓨터종합학술대회 논문집",
+    "shortVenue": "KCC",
+    "pages": "1512–1514",
+    "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12318563",
+    "research": ["ics-security"]
+  },
+  {
+    "id": "2025-spectral-codec-kcc",
+    "title": "다중 스케일 스펙트럼 특징을 활용한 이중 인코딩 음성의 원 코덱 식별",
+    "authors": [
+      { "name": "허원제", "member": "wonje-heo" },
+      { "name": "김유신", "member": "yooshin-kim" },
+      { "name": "우은규", "member": "eungyu-woo" },
+      { "name": "신동훈", "member": "donghoon-shin" }
+    ],
+    "year": 2025,
+    "type": "domestic-conference",
+    "venue": "2025 한국컴퓨터종합학술대회 논문집",
+    "shortVenue": "KCC",
+    "pages": "1515–1517",
+    "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12318564",
+    "research": []
+  },
+  {
+    "id": "2024-conflict-aware-channel-assignment",
+    "title": "A Conflict-Aware Channel Assignment in Multi-Radio Multi-Channel Wireless Mesh Networks",
+    "authors": [
+      { "name": "Shin, D.", "member": "donghoon-shin" },
+      "Lee, C.",
+      "Choi, S."
+    ],
+    "year": 2024,
+    "type": "international-journal",
+    "venue": "IEEE Access",
+    "volume": "12",
+    "pages": "14751–14763",
+    "doi": "10.1109/ACCESS.2024.3357142",
+    "research": ["wireless", "computation"]
+  },
+  {
+    "id": "2023-resilient-video-streaming",
+    "title": "Resilient Raw Format Live Video Streaming Framework for an Automated Driving System on an Ethernet-Based In-Vehicle Network",
+    "authors": [
+      "Go, K.",
+      { "name": "Shin, D.", "member": "donghoon-shin" }
+    ],
+    "year": 2023,
+    "type": "international-journal",
+    "venue": "IEEE Access",
+    "volume": "11",
+    "pages": "144364–144376",
+    "doi": "10.1109/ACCESS.2023.3345352",
+    "research": []
+  },
+  {
+    "id": "2023-data-quality",
+    "title": "산업제어시스템에서의 AI IDS 성능 향상을 위한 데이터 품질 연구 동향 및 제언",
+    "authors": [
+      { "name": "권남혁", "member": "namhyuk-kwon" },
+      { "name": "김유신", "member": "yooshin-kim" },
+      { "name": "우은규", "member": "eungyu-woo" },
+      { "name": "정다훈", "member": "dahoon-jeong" },
+      { "name": "채척", "member": "chuck-chae" },
+      { "name": "신동훈", "member": "donghoon-shin" }
+    ],
+    "year": 2023,
+    "type": "domestic-journal",
+    "venue": "정보보호학회지",
+    "volume": "33",
+    "issue": "6",
+    "pages": "5–14",
+    "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11653410",
+    "research": ["ics-security"]
+  },
+  {
+    "id": "2023-steiner-tree",
+    "title": "An efficient 3-approximation algorithm for the Steiner tree problem with the minimum number of Steiner points and bounded edge length",
+    "authors": [
+      { "name": "Shin, D.", "member": "donghoon-shin" },
+      "Choi, S."
+    ],
+    "year": 2023,
+    "type": "international-journal",
+    "venue": "PLOS ONE",
+    "volume": "18",
+    "issue": "11",
+    "pages": "e0294353",
+    "doi": "10.1371/journal.pone.0294353",
+    "research": ["computation"]
+  },
+  {
+    "id": "2023-relay-placement-ktcp",
+    "title": "STP-MSPBEL 근사 알고리즘을 통한 무선 센서 네트워크에서의 효율적인 릴레이 노드 배치 방법",
+    "authors": [
+      { "name": "우은규", "member": "eungyu-woo" },
+      { "name": "채척", "member": "chuck-chae" },
+      { "name": "신동훈", "member": "donghoon-shin" }
+    ],
+    "year": 2023,
+    "type": "domestic-journal",
+    "venue": "정보과학회 컴퓨팅의 실제 논문지",
+    "shortVenue": "KTCP",
+    "volume": "29",
+    "issue": "9",
+    "pages": "432–437",
+    "doi": "10.5626/KTCP.2023.29.9.432",
+    "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11519745",
+    "research": ["wireless", "computation"]
+  },
+  {
+    "id": "2022-relay-placement",
+    "title": "STP-MSPBEL 근사 알고리즘을 통한 무선 센서 네트워크에서의 효율적인 릴레이 노드 배치 방법",
+    "authors": [
+      { "name": "우은규", "member": "eungyu-woo" },
+      { "name": "채척", "member": "chuck-chae" },
+      { "name": "신동훈", "member": "donghoon-shin" }
+    ],
+    "year": 2022,
+    "type": "domestic-conference",
+    "venue": "2022 한국소프트웨어종합학술대회 논문집",
+    "shortVenue": "KSC",
+    "pages": "973–975",
+    "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11224308",
+    "research": ["wireless", "computation"]
+  },
+  {
+    "id": "2019-controller-robustness",
+    "title": "산업용 제어기기의 통신 견고성 시험 방안 연구",
+    "authors": [
+      "박경미",
+      { "name": "신동훈", "member": "donghoon-shin" },
+      "김우년",
+      "김신규"
+    ],
+    "year": 2019,
+    "type": "domestic-journal",
+    "venue": "정보보호학회논문지",
+    "shortVenue": "JKIISC",
+    "volume": "29",
+    "issue": "5",
+    "pages": "1099–1116",
+    "doi": "10.13089/jkiisc.2019.29.5.1099",
+    "research": ["ics-security"]
+  },
+  {
+    "id": "2016-weighted-channel-assignment",
+    "title": "Weighted conflict-aware channel assignment in 802.11-based mesh networks",
+    "authors": [
+      "Lee, C.",
+      { "name": "Shin, D.", "member": "donghoon-shin" },
+      "Choi, S."
+    ],
+    "year": 2016,
+    "type": "international-conference",
+    "venue": "2016 18th International Conference on Advanced Communication Technology (ICACT)",
+    "shortVenue": "ICACT",
+    "pages": "377–381",
+    "doi": "10.1109/ICACT.2016.7423400",
+    "research": ["wireless", "computation"]
+  },
+  {
+    "id": "2015-femtocell-load-balancing",
+    "title": "다이나믹 펨토셀 네트워크에서 커버리지와 데이터 부하 균형을 고려한 기지국의 파워 조절 분산 알고리즘",
+    "authors": [
+      { "name": "신동훈", "member": "donghoon-shin" },
+      "최성희"
+    ],
+    "year": 2016,
+    "type": "domestic-journal",
+    "venue": "정보과학회 컴퓨팅의 실제 논문지",
+    "shortVenue": "KTCP",
+    "volume": "22",
+    "issue": "2",
+    "pages": "101–106",
+    "doi": "10.5626/ktcp.2016.22.2.101",
+    "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE06599146",
+    "research": ["wireless"]
+  },
+  {
+    "id": "2015-power-control",
+    "title": "Power control for data load balancing with coverage in dynamic femtocell networks",
+    "authors": [
+      { "name": "Shin, D.", "member": "donghoon-shin" },
+      "Choi, S."
+    ],
+    "year": 2016,
+    "type": "international-journal",
+    "venue": "Wireless Networks",
+    "volume": "22",
+    "issue": "4",
+    "pages": "1145–1159",
+    "doi": "10.1007/s11276-015-1022-0",
+    "research": ["wireless"]
+  },
+  {
+    "id": "2015-femtocell-kcc",
+    "title": "펨토셀 네트워크에서 커버리지와 데이터 부하 균형을 위한 기지국의 파워 조절 분산 알고리즘",
+    "authors": [
+      { "name": "신동훈", "member": "donghoon-shin" },
+      "최성희"
+    ],
+    "year": 2015,
+    "type": "domestic-conference",
+    "venue": "2015 한국컴퓨터종합학술대회 논문집",
+    "shortVenue": "KCC",
+    "pages": "1122–1124",
+    "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE06394330",
+    "research": ["wireless"]
+  },
+  {
+    "id": "2013-path-coverage",
+    "title": "Best and worst-case coverage problems for arbitrary paths in wireless sensor networks",
+    "authors": [
+      "Lee, C.",
+      { "name": "Shin, D.", "member": "donghoon-shin" },
+      "Bae, S. W.",
+      "Choi, S."
+    ],
+    "year": 2013,
+    "type": "international-journal",
+    "venue": "Ad Hoc Networks",
+    "volume": "11",
+    "issue": "6",
+    "pages": "1699–1714",
+    "doi": "10.1016/j.adhoc.2013.03.005",
+    "research": ["wireless", "computation"]
+  },
+  {
+    "id": "2012-dynamic-power-control",
+    "title": "Dynamic power control for balanced data traffic with coverage in femtocell networks",
+    "authors": [
+      { "name": "Shin, D.", "member": "donghoon-shin" },
+      "Choi, S."
+    ],
+    "year": 2012,
+    "type": "international-conference",
+    "venue": "2012 8th International Wireless Communications and Mobile Computing Conference (IWCMC)",
+    "shortVenue": "IWCMC",
+    "pages": "648–653",
+    "doi": "10.1109/IWCMC.2012.6314280",
+    "research": ["wireless"]
+  },
+  {
+    "id": "2010-path-coverage-mass",
+    "title": "Best and worst-case coverage problems for arbitrary paths in wireless sensor networks",
+    "authors": [
+      "Lee, C.",
+      { "name": "Shin, D.", "member": "donghoon-shin" },
+      "Bae, S. W.",
+      "Choi, S."
+    ],
+    "year": 2010,
+    "type": "international-conference",
+    "venue": "The 7th IEEE International Conference on Mobile Ad-hoc and Sensor Systems (IEEE MASS 2010)",
+    "shortVenue": "MASS",
+    "pages": "127–136",
+    "doi": "10.1109/MASS.2010.5663957",
+    "research": ["wireless", "computation"]
+  },
+  {
+    "id": "2010-energy-hole-kcc",
+    "title": "센서 네트워크의 에너지 홀 문제를 위한 동적 샘플링 간격을 이용한 비동기식 MAC 프로토콜",
+    "authors": [
+      { "name": "신동훈", "member": "donghoon-shin" },
+      "최성희"
+    ],
+    "year": 2010,
+    "type": "domestic-conference",
+    "venue": "2010 한국컴퓨터종합학술대회 논문집",
+    "shortVenue": "KCC",
+    "volume": "37",
+    "issue": "1(A)",
+    "pages": "181–182",
+    "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE01471785",
+    "research": ["wireless"]
+  }
+]

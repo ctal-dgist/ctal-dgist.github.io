@@ -1,0 +1,17 @@
+{
+  "name": "Computational Theory and Application Lab.",
+  "institution": "Daegu Gyeongbuk Institute of Science and Technology",
+  "institutionUrl": "https://www.dgist.ac.kr/",
+  "location": "Daegu, South Korea",
+  "description": "We study algorithms and computational geometry to improve wireless networks and secure industrial control systems and critical infrastructure.",
+  "email": "yooshin0303@dgist.ac.kr",
+  "address": "96 Sang-ri, Hyeonpung-myeon, Dalseong-gun, Daegu, South Korea",
+  "map": "https://maps.app.goo.gl/g3HNfHprqqLAJcm1A",
+  "inquiries": "For graduate study or a research internship, please email the lab with the following information.",
+  "materials": [
+    "A brief introduction and your current affiliation",
+    "Your research interests and how they relate to our work",
+    "A curriculum vitae (CV)",
+    "Your preferred starting date"
+  ]
+}

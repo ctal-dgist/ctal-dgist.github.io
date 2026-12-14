@@ -1,0 +1,84 @@
+[
+    {
+        "id": "2026-12-state-aware-ips",
+        "title": "Our paper on state-aware intrusion prevention appears in IEEE Embedded Systems Letters.",
+        "date": "2026-12",
+        "category": "publication",
+        "content": "Taesan Baek and Prof. Donghoon Shin propose a redundant architecture that adapts intrusion prevention to the operating state of an industrial control system while maintaining system availability.",
+        "link": "https://doi.org/10.1109/LES.2026.3759966"
+    },
+    {
+        "id": "2026-11-22-fsdm",
+        "title": "Prof. Donghoon Shin is an invited speaker at FSDM 2026.",
+        "date": "2026-11-22",
+        "category": "event",
+        "content": "His invited talk in Macao explores how the structure of an industrial control system can help AI models detect anomalies and diagnose their causes.",
+        "link": "https://www.fsdmconf.org/file/FSDM2026-Conference%20Program%20V12_e.pdf#page=16"
+    },
+    {
+        "id": "2026-dgist-research-award",
+        "title": "Yooshin Kim receives DGIST’s Kyu-Young Whang Outstanding Research Award.",
+        "date": "2026-11",
+        "category": "award",
+        "link": "https://ushin20.github.io/#awards"
+    },
+    {
+        "id": "2026-09-interspeech",
+        "title": "Our paper on audio codec identification appears in the Interspeech 2026 proceedings.",
+        "date": "2026-09-27",
+        "category": "publication",
+        "content": "Wonje Heo, Shinee Youn, Yooshin Kim, Chuck Chae, and Prof. Donghoon Shin study how to identify the original codec of audio re-encoded by a neural codec. Wonje Heo and Shinee Youn share first authorship.",
+        "link": "https://www.isca-archive.org/interspeech_2026/heo26b_interspeech.html"
+    },
+    {
+        "id": "2026-08-drama-kdd",
+        "title": "Our paper on industrial anomaly detection appears in the KDD 2026 proceedings.",
+        "date": "2026-08-08",
+        "category": "publication",
+        "content": "Yooshin Kim and Prof. Donghoon Shin introduce DRAMA, a model that detects anomalies by tracking how relationships among industrial sensors change over time.",
+        "link": "https://doi.org/10.1145/3770855.3818125"
+    },
+    {
+        "id": "2026-02-16-graduation",
+        "title": "Wonje Heo graduates from CTAL.",
+        "date": "2026-02-16",
+        "category": "graduation",
+        "content": "Congratulations to Wonje Heo on completing a master’s degree at DGIST."
+    },
+    {
+        "id": "2026-hyundai-autoever",
+        "title": "Wonje Heo (M.S. ’26) joins Hyundai AutoEver.",
+        "date": "2026",
+        "category": "career"
+    },
+    {
+        "id": "2025-12-raai-award",
+        "title": "Yooshin Kim receives a Best Presentation Award at RAAI 2025.",
+        "date": "2025-12",
+        "category": "award",
+        "content": "Our paper at the International Conference on Robotics, Automation, and Artificial Intelligence introduces LCDTwin, a digital twin for studying how actuators and sensors interact in industrial control systems.",
+        "link": "https://doi.org/10.1109/RAAI67517.2025.11423321"
+    },
+    {
+        "id": "2025-07-kcc-award",
+        "title": "Yooshin Kim receives a Best Paper Award at Korea Computer Congress 2025.",
+        "date": "2025-07",
+        "category": "award",
+        "content": "Yooshin Kim was the first author of our paper on lightweight anomaly detection in industrial control systems and a co-author of our paper on audio codec identification.",
+        "link": "https://scholar.dgist.ac.kr/handle/20.500.11750/13671"
+    },
+    {
+        "id": "2024-06-16-career",
+        "title": "Dahoon Jeong joins Samsung.",
+        "date": "2024-06-16",
+        "category": "career",
+        "content": "Congratulations to Dahoon Jeong on the start of his career at Samsung."
+    },
+    {
+        "id": "2024-02-16-graduation",
+        "title": "Dahoon Jeong and Minhoon Seo graduate from CTAL.",
+        "date": "2024-02-16",
+        "category": "graduation",
+        "content": "Congratulations to Dahoon Jeong and Minhoon Seo on completing their master's degrees."
+    }
+]

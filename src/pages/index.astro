@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import HeroGraph from '../components/graphics/HeroGraph.astro';
+import ResearchDiagram from '../components/ResearchDiagram.astro';
+import NewsItem from '../components/NewsItem.astro';
+import Icon from '../components/Icon.astro';
+import { lab, pages } from '../config';
+import { getResearch } from '../lib/catalog';
+
+const topics = await getResearch();
+const news = (await getCollection('news')).sort((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id));
+const older = news.slice(5);
+const years = [...new Set(older.map(entry => entry.data.date.slice(0, 4)))];
+---
+<Site page="Home">
+  <section class="intro" aria-labelledby="heading">
+    <div>
+      <h1 id="heading">{lab.name}</h1>
+      <p class="affiliation">
+        <a href={lab.institutionUrl} aria-label={'DGIST · ' + lab.institution} title={lab.institution}>DGIST <Icon name="external" size={14} /></a>
+        <span>{lab.location}</span>
+      </p>
+      <p class="description">{lab.description}</p>
+    </div>
+    <HeroGraph />
+  </section>
+
+  <section aria-labelledby="research" class="research">
+    <h2 id="research" class="section-heading">Research</h2>
+    <ul class="topics">
+      {topics.map(({ id, data }) => (
+        <li>
+          <a href={pages.Research + '#' + id}>
+            <span class="thumbnail" aria-hidden="true"><ResearchDiagram diagram={data.diagram} /></span>
+            <span class="topic-name">{data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="news" class="news">
+    <h2 id="news" class="section-heading">News</h2>
+    <ul>{news.slice(0, 5).map(item => <NewsItem item={item} />)}</ul>
+    {older.length > 0 && (
+      <details class="archive">
+        <summary><span>View older news</span><span>Hide older news</span> <Icon name="down" /></summary>
+        {years.map(year => (
+          <section>
+            <h3>{year}</h3>
+            <ul>{older.filter(item => item.data.date.startsWith(year)).map(item => <NewsItem item={item} />)}</ul>
+          </section>
+        ))}
+      </details>
+    )}
+  </section>
+</Site>
+
+<style>
+  .intro {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 35%;
+    gap: 6%;
+    margin: 9px 0 clamp(44px, 6vw, 60px);
+  }
+  h1 {
+    font-size: clamp(30px, 4.1vw, 37px);
+    line-height: 1.15;
+    font-weight: 620;
+    letter-spacing: -.049em;
+    max-width: 22ch;
+  }
+  .affiliation { display: flex; align-items: center; margin-top: 16px; gap: 12px; font-size: 13.5px; color: var(--muted); }
+  .affiliation a { font-weight: 580; color: var(--accent); display: flex; align-items: center; gap: 2px; }
+  .affiliation a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .affiliation span { display: flex; align-items: center; gap: 12px; }
+  .affiliation span::before { content: ''; height: 13px; border-left: 1px solid var(--rule); }
+  .description { margin-top: 22px; max-width: 46ch; font-size: 15px; line-height: 1.72; text-wrap: pretty; }
+  h2 { font-size: 19px; }
+  .research { margin-bottom: clamp(38px, 5vw, 52px); }
+  .topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; padding-top: 24px; }
+  .topics a { display: flex; flex-direction: column; align-items: center; gap: 13px; color: var(--ink); }
+  .thumbnail { width: min(80%, 132px); }
+  .thumbnail :global(svg) { width: 100%; height: auto; transition: transform .18s ease; }
+  .thumbnail :global(text) { display: none; }
+  .topic-name { font-size: 13.5px; line-height: 1.45; font-weight: 500; text-align: center; text-wrap: balance; }
+  .topics a:is(:hover, :focus-visible) { color: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .topics a:is(:hover, :focus-visible) .thumbnail :global(svg) { transform: translateY(-3px); }
+  }
+  .archive > summary { padding: 18px 0; display: flex; gap: 6px; align-items: center; width: fit-content; font-size: 13px; color: var(--accent); }
+  .archive > summary span + span, .archive[open] > summary span:first-child { display: none; }
+  .archive[open] > summary span + span { display: inline; }
+  .archive[open] > summary :global(.icon) { transform: rotate(180deg); }
+  .archive h3 { margin-top: 24px; }
+  @media (max-width: 680px) {
+    .intro { grid-template-columns: 1fr; gap: 25px; margin: 0 0 38px; }
+    h1 { font-size: clamp(26px, 7.55vw, 32px); }
+    .description { margin-top: 17px; }
+    .intro :global(#lab-graph) { width: min(68%, 218px); justify-self: center; }
+    .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+    .thumbnail { width: min(78%, 114px); }
+    .topic-name { font-size: 13px; }
+  }
+</style>

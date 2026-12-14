@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props { item: CollectionEntry<'news'> }
+const { item } = Astro.props;
+const { title, date, content, image, alt, category, link } = item.data;
+const expandable = !!(content || image || link);
+const dateLabel = date.length === 4 ? date : new Date(date).toLocaleDateString('en-US', {
+  month: 'short',
+  day: date.length === 10 ? 'numeric' : undefined,
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+<li class="news-item" id={item.id}>
+  <time datetime={date}>{dateLabel}</time>
+  {expandable ? (
+    <details>
+      <summary>
+        <span class="news-title"><span>{title}</span></span>
+        <small>{category}</small>
+        <Icon name="plus" size={15} />
+      </summary>
+      <div class="prose">
+        {content && <p>{content}</p>}
+        {image && <Image src={image} width={380} alt={alt!} loading="lazy" />}
+        {link && <p><a class="link" href={link}>Read more <Icon name="external" size={13} /></a></p>}
+      </div>
+    </details>
+  ) : (
+    <div class="headline" tabindex="0">
+      <span class="news-title"><span>{title}</span></span>
+      <small>{category}</small>
+    </div>
+  )}
+</li>
+<style>
+  .news-item {
+    --date-width: 128px;
+    display: grid;
+    grid-template-columns: var(--date-width) minmax(0, 1fr);
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+    padding: 0 1px;
+  }
+  time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  summary, .headline {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.55;
+    padding: 18px 0;
+  }
+  .headline { padding-right: 35px; }
+  .news-title {
+    flex: 1;
+    min-width: 0;
+    container-type: inline-size;
+    overflow: hidden;
+  }
+  .news-title > span {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .news-item:hover .news-title > span,
+    :focus-visible > .news-title > span {
+      width: max-content;
+      min-width: 100%;
+      /* Move only the part of the title that extends past its column. */
+      transform: translateX(calc(100cqi - 100%));
+      transition: transform 2.2s linear .2s;
+    }
+  }
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    details[open] .news-title > span,
+    .headline:is(:focus, :hover) .news-title > span,
+    :focus-visible > .news-title > span { white-space: normal; }
+  }
+  small { flex: none; color: var(--muted); font-size: 12px; text-transform: capitalize; }
+  summary :global(.icon) { color: var(--muted); transition: transform .15s; align-self: center; }
+  summary:hover, details[open] summary { color: var(--accent); }
+  details[open] :global(summary .icon) { transform: rotate(45deg); color: var(--accent); }
+  .prose { font-size: 14px; padding: 0 24px 22px 0; }
+  .prose img { max-width: min(100%, 270px); }
+  @media (max-width: 680px) {
+    .news-item { --date-width: 96px; }
+    time { font-size: 12px; }
+    summary, .headline { padding: 15px 0; gap: 12px; }
+    .prose { margin-left: calc(-1 * var(--date-width)); padding-right: 0; }
+    small { display: none; }
+  }
+</style>

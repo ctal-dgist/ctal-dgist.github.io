@@ -1,0 +1,81 @@
+---
+import { pages } from '../config';
+import { bibtex, type Member, type Paper } from '../lib/catalog';
+import CopyButton from './CopyButton.astro';
+import Icon from './Icon.astro';
+
+interface Props { paper: Paper; members: Map<string, Member> }
+const { paper: { id, data }, members } = Astro.props;
+const { title, authors, venue, shortVenue, volume, issue, pages: range } = data;
+const memberIds = authors.flatMap(author => author.member ? [author.member] : []);
+const names = memberIds.flatMap(key => {
+  const { name, nameKo } = members.get(key)!.data;
+  return [name, nameKo];
+});
+const resources = [
+  { label: 'DOI', href: data.doi ? 'https://doi.org/' + data.doi : undefined },
+  { label: data.url?.includes('dbpia.co.kr/') ? 'DBpia' : 'Publisher', href: data.url },
+  { label: 'PDF', href: data.pdf },
+  { label: 'Code', href: data.code },
+].filter(item => item.href);
+const text = [title, ...authors.map(a => a.name), ...names, venue, shortVenue, data.doi, data.year].join(' ');
+const citation = bibtex(Astro.props.paper);
+---
+<li id={id} class="paper" data-search={text} data-year={data.year}
+  data-topics={data.research.join(' ')} data-members={memberIds.join(' ')}>
+  <article>
+    <div class="paper-head">
+      <h3 lang={/[가-힣]/.test(title) ? 'ko' : 'en'}>
+        {data.featured && <span class="featured">Featured</span>}
+        {title}
+      </h3>
+      {shortVenue && shortVenue !== venue && <span class="abbreviation">{shortVenue}</span>}
+    </div>
+    <p class="authors">
+      {authors.map((author, i) => (
+        <>{i > 0 && ', '}{author.member ? (
+          <a href={pages.People + '#' + author.member} title={members.get(author.member)!.data.name}>{author.name}</a>
+        ) : author.name}</>
+      ))}
+    </p>
+    <p class="venue">{venue}{volume && ', ' + volume}{issue && '(' + issue + ')'}{range && ', ' + range}</p>
+    <div class="resources">
+      {resources.map(({ label, href }) => (
+        <a href={href}>{label}<Icon name="external" size={12} /></a>
+      ))}
+      <details>
+        <summary>BibTeX <Icon name="down" size={13} /></summary>
+        <div class="bib">
+          <CopyButton target={'cite-' + id} label={'Copy BibTeX for ' + title} />
+          <pre id={'cite-' + id}>{citation}</pre>
+        </div>
+      </details>
+    </div>
+  </article>
+</li>
+<style>
+  .paper { padding: 24px 0 22px; }
+  .paper:not([hidden]) ~ .paper { border-top: 1px solid var(--line); }
+  .paper:target h3 { color: var(--accent); }
+  .paper-head { display: flex; justify-content: space-between; gap: 28px; align-items: baseline; }
+  h3 { text-wrap: pretty; font-size: 15.5px; font-weight: 560; line-height: 1.48; letter-spacing: -.018em; }
+  h3:lang(ko) { word-break: keep-all; }
+  .featured { color: var(--accent); font-size: 12px; margin-right: 7px; }
+  .abbreviation { flex-shrink: 0; font-size: 11.5px; color: var(--muted); letter-spacing: .01em; }
+  .authors, .venue { font-size: 13.5px; margin-top: 3px; }
+  .authors { margin-top: 9px; }
+  .authors a { font-weight: 560; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .venue { color: var(--muted); }
+  .resources { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--accent); font-size: 12.5px; margin-top: 10px; }
+  .resources a, summary { padding: 3px 0; display: inline-flex; align-items: center; gap: 2px; }
+  .resources a:hover, summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  details { min-width: 0; }
+  details[open] { width: 100%; }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  .bib { color: var(--body); border-left: 2px solid var(--rule); margin-top: 8px; padding: 4px 15px 16px; background: var(--wash); }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.6 ui-monospace, Consolas, monospace; margin: 0; }
+  @media (max-width: 630px) {
+    .paper-head { flex-direction: column-reverse; gap: 6px; }
+    .paper { padding: 19px 0; }
+  }
+</style>

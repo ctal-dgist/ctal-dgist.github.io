@@ -1,0 +1,3 @@
+# Also install the official fallbacks for hosts that restrict native modules.
+supportedArchitectures:
+  cpu: [current, wasm32]
