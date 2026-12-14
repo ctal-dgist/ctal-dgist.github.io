@@ -22,24 +22,39 @@ const profiles = (Object.keys(labels) as (keyof typeof labels)[]).flatMap(key =>
   <div class="about">
     <h3>{name}</h3>
     {nameKo && <div class="korean" lang="ko">{nameKo}</div>}
+    {profiles.length > 0 && (
+      <div class="links">
+        {profiles.map(({ label, href }) => <a class="link" href={href}>{label}<Icon name="external" size={12} /></a>)}
+      </div>
+    )}
     {bio && <p class="prose">{bio}</p>}
     {status === 'active' && interests.length > 0 && (
       <ul class="interests" aria-label="Research interests">
         {interests.map(interest => <li>{interest}</li>)}
       </ul>
     )}
-    {profiles.length > 0 && (
-      <div class="links">
-        {profiles.map(({ label, href }) => <a class="link" href={href}>{label}<Icon name="external" size={12} /></a>)}
-      </div>
-    )}
   </div>
 </article>
 <style>
-  .person { min-width: 0; }
+  .person {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    justify-items: center;
+    row-gap: 14px;
+    text-align: center;
+  }
+  .professor {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    text-align: left;
+  }
+  .about { min-width: 0; width: 100%; }
+  .professor .about { grid-column: 2 / -1; }
   .portrait {
     display: block;
-    width: min(100%, 144px);
+    width: min(100%, 156px);
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
@@ -55,25 +70,22 @@ const profiles = (Object.keys(labels) as (keyof typeof labels)[]).flatMap(key =>
     font-weight: 430;
     letter-spacing: -.05em;
   }
-  .person:not(.professor) .about { margin-top: 15px; }
-  .professor { display: grid; grid-template-columns: 162px minmax(0, 1fr); gap: 36px; align-items: center; }
-  .professor .portrait { width: 100%; }
   h3 { font-size: 16px; letter-spacing: -.023em; }
   .person:target h3 { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
   .professor h3 { font-size: 19px; }
   .korean { font-size: 13px; color: var(--muted); margin-top: 2px; }
   .prose { margin-top: 10px; font-size: 14px; }
-  .interests, .links { display: flex; flex-wrap: wrap; margin-top: 13px; }
+  .interests, .links { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .professor :is(.interests, .links) { justify-content: flex-start; }
   .interests { gap: 5px; }
   .interests li { background: var(--wash); border: 1px solid var(--line); padding: 2px 7px; border-radius: 4px; font-size: 12px; line-height: 1.55; max-width: 100%; }
   .links { gap: 7px 13px; font-size: 12.5px; }
   .links a { white-space: nowrap; }
   .links :global(svg) { margin-left: 2px; }
-  @media (max-width: 570px) {
-    .professor { grid-template-columns: 36% minmax(0,1fr); gap: 20px; }
-    .person:not(.professor) .about { margin-top: 11px; }
+  @media (max-width: 680px) {
+    .person { row-gap: 11px; }
+    .portrait { width: min(100%, 136px); }
     .professor h3 { font-size: 17px; }
     h3 { font-size: 15px; }
-    .interests, .links { margin-top: 10px; }
   }
 </style>

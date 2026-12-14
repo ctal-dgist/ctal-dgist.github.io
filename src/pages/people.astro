@@ -18,7 +18,7 @@ const previousRole = {
   {groups.map(({ role, title, members }) => (
     <section aria-labelledby={role}>
       <h2 class="section-heading" id={role}>{title}</h2>
-      <div class:list={{ profiles: role !== 'professor' }}>
+      <div class="profiles">
         {members.map(person => <Profile person={person} />)}
       </div>
     </section>
@@ -42,15 +42,27 @@ const previousRole = {
   section { margin-top: 52px; }
   section:first-of-type { margin-top: 40px; }
   h2 { margin-bottom: 24px; }
-  .profiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 5%; }
-  #alumni { margin-bottom: 0; }
-  li { display: grid; grid-template-columns: 42% 32% 1fr; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .name { color: var(--ink); font-weight: 510; }
-  .name span { color: var(--muted); font-size: 13px; font-weight: 400; margin-left: 6px; }
+  .profiles, #alumni li {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .profiles { row-gap: 36px; }
+  #alumni h2 { margin-bottom: 0; }
+  #alumni li { align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .name {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26%;
+    column-gap: 8px;
+    align-items: baseline;
+    color: var(--ink);
+    font-weight: 510;
+  }
+  .name span { color: var(--muted); font-size: 13px; font-weight: 400; white-space: nowrap; }
   li:target .name { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 680px) {
-    .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 22px; }
-    li { grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13px; }
-    .name { grid-column: 1 / -1; font-size: 14px; }
+    .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+    #alumni li { grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 13px; }
+    .name { grid-column: 1 / -1; grid-template-columns: minmax(0, 150px) auto; font-size: 14px; }
   }
 </style>

@@ -31,7 +31,10 @@
         "status": "active",
         "order": 20,
         "interests": [],
-        "research": []
+        "research": [],
+        "links": {
+            "homepage": "https://chuck-chae.github.io/"
+        }
     },
     {
         "id": "eungyu-woo",
@@ -41,7 +44,10 @@
         "status": "active",
         "order": 30,
         "interests": [],
-        "research": []
+        "research": [],
+        "links": {
+            "homepage": "https://ekwoo.kr/"
+        }
     },
     {
         "id": "youngjun-cho",
@@ -191,5 +197,21 @@
         "role": "intern",
         "status": "alumni",
         "order": 90
+    },
+    {
+        "id": "shinwook-park",
+        "name": "Shinwook Park",
+        "nameKo": "박신욱",
+        "role": "intern",
+        "status": "alumni",
+        "order": 100
+    },
+    {
+        "id": "donghan-lee",
+        "name": "Donghan Lee",
+        "nameKo": "이동한",
+        "role": "intern",
+        "status": "alumni",
+        "order": 110
     }
 ]

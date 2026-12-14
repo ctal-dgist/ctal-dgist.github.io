@@ -1,8 +1,7 @@
 name: Build and deploy CTAL
 
 on:
-  push:
-    branches: [main]
+  # Pages serves the prebuilt main branch. Never deploy a second copy on push.
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -22,12 +21,12 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run build
       - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
           path: ./dist
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

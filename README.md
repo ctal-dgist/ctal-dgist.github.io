@@ -4,9 +4,9 @@
 
 ## 로컬에서 바로 보기
 
-루트의 [index.html](index.html)을 더블클릭하면 서버 없이 다섯 페이지를 볼 수 있습니다. 이 파일은 마지막 로컬 빌드의 미리보기입니다. 수정은 `src/`에서 하고 `pnpm run build`로 갱신합니다. GitHub Pages에는 `dist/`만 배포됩니다.
+저장소 루트의 [index.html](index.html)을 더블클릭하면 서버 없이 다섯 페이지를 볼 수 있습니다. 다른 HTML 파일과 `_astro/` 폴더를 같은 위치에 두세요. 로컬에서 보는 파일을 GitHub Pages에서도 그대로 사용합니다.
 
-## GitHub에서 콘텐츠 관리하기
+## 콘텐츠 관리하기
 
 모든 콘텐츠는 [src/content](src/content/)에서 JSON으로 관리합니다. 연구실 기본 정보는 객체 하나로, 나머지 네 파일은 항목별 객체를 담은 배열로 구성합니다.
 
@@ -18,11 +18,11 @@
 | 연구 주제 | [research.json](src/content/research.json) | [research.json](templates/research.json) |
 | 연구실 소개·연락처·지원 안내 | [lab.json](src/content/lab.json) | 기존 값 수정 |
 
-1. 새 항목 양식을 복사하고 해당 데이터 파일에서 **Edit this file**을 선택합니다.
+1. 로컬에서 해당 JSON 파일을 열고 새 항목 양식을 복사합니다.
 2. 배열의 마지막 `]` 앞에 새 객체를 붙여 넣습니다. 객체 사이는 쉼표로 구분하고 마지막 객체 뒤에는 쉼표를 쓰지 않습니다.
 3. `id`는 파일 안에서 중복되지 않도록 영문 소문자, 숫자, 하이픈으로 지정합니다. 기존 ID를 바꾸면 해당 ID를 가리키는 `member`와 `research`도 수정합니다.
 4. 사용하지 않는 선택 필드는 생략합니다. 문자열에는 큰따옴표를 쓰고 본문 줄바꿈은 `\n`으로 입력합니다. 사진은 같은 브랜치에 올리고 파일명 대소문자를 맞춥니다.
-5. 변경을 커밋합니다. PR에서 빌드 결과를 검토할 수 있고 `main`에 반영하면 빌드 성공 후 배포됩니다.
+5. `pnpm run build`를 실행하고 원본과 생성된 파일을 함께 커밋합니다. JSON만 GitHub에서 수정하면 브랜치에 있는 HTML은 갱신되지 않습니다.
 
 공개 저장소에는 공개 가능한 사진과 연락처만 올립니다.
 
@@ -98,8 +98,16 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm run dev
 ```
 
-`pnpm run build`는 콘텐츠 스키마와 참조 관계를 확인하고 `dist/`에 배포 파일을 만듭니다. `pnpm run preview`로 결과를 미리 볼 수 있습니다. Windows에서 실행 제어로 네이티브 모듈이 제한되면 설치된 WebAssembly 모듈을 사용할 수 있습니다.
+### 브랜치에서 배포하기
 
-최초 설정 시 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다. [배포 워크플로](.github/workflows/pages.yml)는 PR에서 빌드만 수행하고 `main`에서는 성공한 결과만 배포합니다. 오류가 나면 **Actions → Build and deploy CTAL → build**의 파일명과 필드명을 확인합니다. 이전 상태가 필요하면 해당 커밋을 되돌린 변경을 `main`에 반영합니다.
+GitHub Pages의 **Settings → Pages → Build and deployment**에서 **Deploy from a branch → main → /(root)** 를 사용하는 구성입니다. 루트의 [`.nojekyll`](.nojekyll)이 Jekyll 빌드를 건너뛰게 합니다.
+
+1. 원본을 수정한 후 `pnpm run build`를 실행합니다. Astro가 `dist/`를 만들고 [배포 스크립트](scripts/build-pages.mjs)가 루트의 HTML과 정적 파일을 갱신합니다.
+2. 원본과 함께 변경된 루트의 `*.html`, `_astro/`, `favicon.svg`, `robots.txt`, `sitemap-*.xml` 및 PDF가 있으면 `files/`를 커밋합니다. 처음 전환할 때는 `.nojekyll`과 워크플로 변경도 포함합니다. `dist/`는 커밋하지 않습니다.
+3. `main`에 푸시하면 GitHub Pages가 브랜치의 파일을 게시합니다. **Actions → pages build and deployment**에서 배포 상태를 볼 수 있습니다.
+
+루트의 HTML과 `_astro/`는 빌드 결과물입니다. 콘텐츠와 스타일은 `src/`, 정적 파일은 `public/`에서 수정합니다. 서버 환경에서 미리 보려면 `pnpm run preview`를 사용합니다.
+
+[Build and deploy CTAL](.github/workflows/pages.yml)은 PR에서 빌드만 수행합니다. 별도로 `main`에서 **Run workflow**를 선택한 경우에만 `dist/`를 배포합니다. 이 수동 배포도 다음 브랜치 배포 때는 루트 파일로 교체됩니다.
 
 기존 `/about.html`, `/publication.html`, `/people.html`, `/contact.html` 주소를 유지합니다. 프로젝트와 세미나의 옛 주소는 홈으로 연결됩니다.

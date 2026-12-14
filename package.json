@@ -6,7 +6,7 @@
   "engines": { "node": ">=24.0.0" },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/local-preview.mjs",
+    "build": "astro build && node scripts/build-pages.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
