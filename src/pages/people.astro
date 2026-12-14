@@ -8,7 +8,13 @@ const people = await getPeople();
 const groups = Object.entries(roles).map(([role, title]) => ({
   role, title, members: people.filter(({ data }) => data.status === 'active' && data.role === role),
 })).filter(group => group.members.length);
-const alumni = people.filter(({ data }) => data.status === 'alumni');
+// Keep the order from getPeople() for alumni in the same year.
+const alumni = people
+  .filter(({ data }) => data.status === 'alumni')
+  .sort(({ data: a }, { data: b }) =>
+    Number(a.role === 'intern') - Number(b.role === 'intern') ||
+    (b.internshipYear ?? b.graduated ?? 0) - (a.internshipYear ?? a.graduated ?? 0)
+  );
 const previousRole = {
   professor: 'Professor', phd: 'Ph.D.', integrated: 'Integrated M.S.–Ph.D.', ms: 'M.S.', intern: 'Research Intern',
 };
@@ -30,7 +36,7 @@ const previousRole = {
         {alumni.map(({ id, data }) => (
           <li id={id}>
             <div class="name">{data.name} {data.nameKo && <span lang="ko">{data.nameKo}</span>}</div>
-            <div class="role">{previousRole[data.role]}{data.graduated && ' · ' + data.graduated}</div>
+            <div class="role">{previousRole[data.role]}{data.role !== 'intern' && data.graduated && ' · ' + data.graduated}</div>
             {data.current && <div>{data.current}</div>}
           </li>
         ))}

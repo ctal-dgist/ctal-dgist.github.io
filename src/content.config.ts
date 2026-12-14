@@ -45,6 +45,7 @@ const people = defineCollection({
       email: z.email().optional(),
     }).optional(),
     graduated: year.optional(),
+    internshipYear: year.optional(),
     current: field.optional(),
   }),
 });

@@ -28,7 +28,7 @@
 
 ### 구성원과 졸업 처리
 
-- `role`은 `professor`, `phd`, `integrated`, `ms`, `intern` 중 하나입니다. 각 그룹에서 `order`가 낮은 순으로 정렬합니다.
+- `role`은 `professor`, `phd`, `integrated`, `ms`, `intern` 중 하나입니다. 현역은 각 그룹에서 `order`가 낮은 순으로 정렬합니다.
 - `name`은 영문명이고 `nameKo`는 선택 사항입니다. 현역 구성원은 `photo`를 생략하면 사진 칸에 영문 이니셜이 표시됩니다. 사진을 추가하려면 [사진 폴더](src/content/people/photos/)에 올리고 `"photo": "./people/photos/given-family.jpg"`로 연결합니다.
 - 현역 구성원의 `interests`에는 개인별 키워드를 2~4개 권장합니다. 빈 배열은 생략됩니다. `research`는 별도의 연구 주제 ID 목록입니다. `bio`에는 짧은 영문 소개를 적습니다.
 - 직함은 `position`, 소속은 `affiliation`에 입력합니다. 교수 프로필에서는 이름 아래에 두 항목을 표시합니다.
@@ -45,7 +45,9 @@
 }
 ```
 
-졸업 또는 퇴실 시 해당 구성원의 `status`를 `"alumni"`로 바꾸고 필요하면 `"graduated": 2026`, `"current": "Organization"`을 추가합니다. `role`과 ID는 유지합니다. Alumni 목록에는 이름, 과정, 졸업 연도와 소속만 표시합니다. Publications에서 저자 이름을 누르면 해당 구성원의 프로필 또는 졸업생 항목으로 이동합니다.
+졸업 또는 퇴실 시 `status`를 `"alumni"`로 바꾸고 `role`과 ID는 유지합니다. 학위 졸업생은 `"graduated": 2026`, 인턴은 `"internshipYear": 2026`처럼 연도를 입력합니다. 현재 소속은 `current`에 적습니다.
+
+Alumni에는 학위 졸업생을 먼저, 인턴을 그다음에 표시합니다. 각 그룹에서 최신 연도부터 정렬하며 같은 연도에는 `order`가 낮은 사람이 먼저 나옵니다. 인턴 연도는 정렬에만 사용합니다. Publications에서 저자 이름을 누르면 해당 구성원의 프로필 또는 졸업생 항목으로 이동합니다.
 
 ### 논문
 

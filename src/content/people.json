@@ -164,27 +164,30 @@
         "current": "Samsung"
     },
     {
+        "id": "kunwoo-kim",
+        "name": "Kunwoo Kim",
+        "nameKo": "김건우",
+        "role": "intern",
+        "status": "alumni",
+        "internshipYear": 2026,
+        "order": 30
+    },
+    {
+        "id": "dohoon-kim",
+        "name": "Dohoon Kim",
+        "nameKo": "김도훈",
+        "role": "intern",
+        "status": "alumni",
+        "internshipYear": 2026,
+        "order": 40
+    },
+    {
         "id": "jaehyeong-bae",
         "name": "Jaehyeong Bae",
         "nameKo": "배재형",
         "role": "intern",
         "status": "alumni",
-        "order": 30
-    },
-    {
-        "id": "namhyuk-kwon",
-        "name": "Namhyuk Kwon",
-        "nameKo": "권남혁",
-        "role": "intern",
-        "status": "alumni",
-        "order": 40
-    },
-    {
-        "id": "minjun-kwak",
-        "name": "Minjun Kwak",
-        "nameKo": "곽민준",
-        "role": "intern",
-        "status": "alumni",
+        "internshipYear": 2025,
         "order": 50
     },
     {
@@ -193,6 +196,7 @@
         "nameKo": "김나현",
         "role": "intern",
         "status": "alumni",
+        "internshipYear": 2024,
         "order": 60
     },
     {
@@ -201,48 +205,8 @@
         "nameKo": "강승수",
         "role": "intern",
         "status": "alumni",
+        "internshipYear": 2024,
         "order": 70
-    },
-    {
-        "id": "junseok-son",
-        "name": "Junseok Son",
-        "nameKo": "손준석",
-        "role": "intern",
-        "status": "alumni",
-        "order": 80
-    },
-    {
-        "id": "dohoon-kim",
-        "name": "Dohoon Kim",
-        "nameKo": "김도훈",
-        "role": "intern",
-        "status": "alumni",
-        "order": 90
-    },
-    {
-        "id": "shinwook-park",
-        "name": "Shinwook Park",
-        "nameKo": "박신욱",
-        "role": "intern",
-        "status": "alumni",
-        "order": 100,
-        "current": "Samsung"
-    },
-    {
-        "id": "donghan-lee",
-        "name": "Donghan Lee",
-        "nameKo": "이동한",
-        "role": "intern",
-        "status": "alumni",
-        "order": 110
-    },
-    {
-        "id": "kunwoo-kim",
-        "name": "Kunwoo Kim",
-        "nameKo": "김건우",
-        "role": "intern",
-        "status": "alumni",
-        "order": 120
     },
     {
         "id": "minkyung-choi",
@@ -250,6 +214,53 @@
         "nameKo": "최민경",
         "role": "intern",
         "status": "alumni",
-        "order": 130
+        "internshipYear": 2023,
+        "order": 80
+    },
+    {
+        "id": "namhyuk-kwon",
+        "name": "Namhyuk Kwon",
+        "nameKo": "권남혁",
+        "role": "intern",
+        "status": "alumni",
+        "internshipYear": 2023,
+        "order": 90
+    },
+    {
+        "id": "minjun-kwak",
+        "name": "Minjun Kwak",
+        "nameKo": "곽민준",
+        "role": "intern",
+        "status": "alumni",
+        "internshipYear": 2022,
+        "order": 100
+    },
+    {
+        "id": "junseok-son",
+        "name": "Junseok Son",
+        "nameKo": "손준석",
+        "role": "intern",
+        "status": "alumni",
+        "internshipYear": 2022,
+        "order": 110
+    },
+    {
+        "id": "donghan-lee",
+        "name": "Donghan Lee",
+        "nameKo": "이동한",
+        "role": "intern",
+        "status": "alumni",
+        "internshipYear": 2022,
+        "order": 120
+    },
+    {
+        "id": "shinwook-park",
+        "name": "Shinwook Park",
+        "nameKo": "박신욱",
+        "role": "intern",
+        "status": "alumni",
+        "internshipYear": 2021,
+        "order": 130,
+        "current": "Samsung"
     }
 ]
